@@ -29,7 +29,11 @@ SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2nRub7pfK-jLkJ7gR
 
 # Uygulama Gövdesi
 st.sidebar.header("Ayarlar")
-api_key = st.sidebar.text_input("Gemini API Anahtarınızı Girin:", type="password")
+# API Anahtarını arka plandaki güvenli kasadan otomatik al, yoksa kutuyu göster
+if "GEMINI_API_KEY" in st.secrets:
+    api_key = st.secrets["GEMINI_API_KEY"]
+else:
+    api_key = st.sidebar.text_input("Gemini API Anahtarınızı Girin:", type="password")
 
 # Örnek Veri Seti (Google Sheets bağlanana kadar çalışması için simülasyon)
 ornek_veri = pd.DataFrame({
